@@ -1,5 +1,18 @@
 let isModalOpen = false;
 let contrastToggle = false;
+const scaleFactor = 1 / 20;
+
+function moveBackground(event) {
+  const shapes = document.querySelectorAll('.shape');
+  const x = event.clientX * scaleFactor;
+  const y = event.clientY * scaleFactor;
+
+  for (let i = 0; i < shapes.length; ++i) {
+    const isOdd = i % 2 !==0;
+    const booleanInt = isOdd ? -1 : 1;
+    shapes[i].style.transform = `translate(${x * booleanInt}px, ${y * booleanInt}px)`
+  };
+  };
 
 
 function toggleContrast() {
@@ -8,8 +21,8 @@ function toggleContrast() {
     document.body.classList += ' dark-theme'
   } else {
     document.body.classList.remove('dark-theme');
-  }
-}
+  };
+};
 
 function contact(event) {
   event.preventDefault();
@@ -29,8 +42,8 @@ function contact(event) {
     }).catch(() => {
       loading.classList.remove('modal__overlay--visible');
       alert('Email service temporarily unavailable. Please contact me at edwinb24_7@hotmail.com');
-    })
-}
+    });
+};
 
 function toggleModal() {
   if (isModalOpen) {
@@ -39,4 +52,4 @@ function toggleModal() {
   }
   isModalOpen = true;
   document.body.classList += ' modal--open';
-}
+};
