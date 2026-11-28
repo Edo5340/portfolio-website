@@ -6,6 +6,17 @@
   <title>Portfolio</title>
   <link rel="stylesheet" href="style.css">
   <script src="https://kit.fontawesome.com/f685c3e36c.js" crossorigin="anonymous"></script>
+  <script src="index.js"></script>
+  <script type="text/javascript"
+        src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js">
+</script>
+<script type="text/javascript">
+   (function(){
+      emailjs.init({
+        publicKey: "ohYCbuTOq13Z2h9M6",
+      });
+   })();
+</script>
 </head>
 <body>
   <section id="landing-page">
@@ -28,7 +39,7 @@
           link__hover-effect--black
           ">Projects</a>
         </li>
-        <li class="nav__link">
+        <li class="nav__link" onclick="toggleModal()">
           <a href="#" class="
           nav__link--anchor
           link__hover-effect
@@ -51,7 +62,7 @@
         <p class="header__para">
           I'm a <b class="green">Frontend Software Engineer</b> with a strong passion for developing and solving problems.
           <br>
-          Here's a bit more <b class="green">about me</b>.
+          Here's a bit more <b class="green click" onclick="toggleModal()">about me</b>.
         </p>
         <div class="social__list">
           <a href="" target="_blank" class="social__link click">
@@ -66,12 +77,83 @@
         </div>
       </div>
     </header>
-    <button class="mail__btn click">
+    <button class="mail__btn click" onclick="toggleModal()">
       <i class="fa-solid fa-envelope"></i>
     </button>
     <a href="#projects" class="scroll">
       <div class="scroll__icon click"></div>
     </a>
+    <div class="modal">
+      <div class="modal__half modal__about">
+        <h3 class="modal__title modal__title--about">Some info about me</h3>
+        <h4 class="modal__sub-title modal__sub-title--about">Frontend Software Engineer</h4>
+        <p class="modal__para">
+          I'm a 49 year-old career changing <b><span class="green">frontend software engineer</span></b> with a strong passion for building user friendly websites.
+          <br>
+          I'm extremely motivated to contribute to a team of professionals by <b class="green">solving simple to complex problems</b> with <b class="green">maximum effort</b> on a daily basis.
+        </p>
+        <div class="modal__languages">
+          <figure class="modal__language">
+            <img class="modal__language--img" src="https://cdn.iconscout.com/icon/free/png-512/free-html-5-icon-svg-download-png-1175208.png?f=webp&w=256"  alt="">
+            <span class="language__name">HTML</span>
+          </figure>
+          <figure class="modal__language">
+            <img class="modal__language--img" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/CSS3_logo.svg/960px-CSS3_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20210705212817" alt="">
+            <span class="language__name">CSS</span>
+          </figure>
+          <figure class="modal__language">
+            <img class="modal__language--img" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Unofficial_JavaScript_logo_2.svg/960px-Unofficial_JavaScript_logo_2.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20141107110902" alt="">
+            <span class="language__name">JavaScript</span>
+          </figure>
+          <figure class="modal__language">
+            <img class="modal__language--img" src="https://images.seeklogo.com/logo-png/50/1/react-logo-png_seeklogo-507247.png" alt="">
+            <span class="language__name">React</span>
+          </figure>
+          <figure class="modal__language">
+            <img class="modal__language--img" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Typescript_logo_2020.svg/960px-Typescript_logo_2020.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20221110153201" alt="">
+            <span class="language__name">TypeScript</span>
+          </figure>
+          <figure class="modal__language">
+            <img class="modal__language--img" src="https://www.svgrepo.com/show/354119/nodejs-icon.svg" alt="">
+            <span class="language__name">Node.js</span>
+          </figure>
+        </div>
+      </div>
+      <div class="modal__half modal__contact">
+        <i class="fas fa-times modal__exit click" onclick="toggleModal()"></i>
+        <h3 class="modal__title modal__title--contact">
+          Let's talk
+        </h3>
+        <h3 class="modal__sub-title modal__sub-title--contact">
+          Currently open to new opportunities.
+        </h3>
+        <form id="contact__form" onsubmit="contact(event)">
+          <div class="form__item">
+            <label class="form__item--label">Name</label>
+            <input class="input" name="user_name" type="text" required></input>
+          </div>
+          <div class="form__item">
+            <label class="form__item--label">Email</label>
+            <input class="input" name="user_email" type="email" required></input>
+          </div>
+          <div class="form__item">
+            <label class="form__item--label">Message</label>
+            <textarea class="input" name="message" type="text" required></textarea>
+          </div>
+          <button id="contact__submit" class="form__submit">
+            Send Message
+          </button>
+        </form>
+        <div class="modal__overlay modal__overlay--loading">
+          <i class="fas fa-spinner"></i>
+        </div>
+        <div class="modal__overlay modal__overlay--success">
+          Thanks for reaching out!
+          <br>
+          Looking forward to speaking with you soon.
+        </div>
+      </div>
+    </div>
   </section>
   <section id="projects">
     <div class="container">
@@ -135,7 +217,7 @@
           footer__social--link
           link__hover-effect
           link__hover-effect--white
-          ">
+          " onclick="toggleModal()">
           Contact
         </a>
         <a href="#" class="
