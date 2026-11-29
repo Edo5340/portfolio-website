@@ -291,10 +291,27 @@ nav {
   height: 100px;
 }
 
-#personal-logo {
-  filter: invert(1);
-  height: 50px;
-  width: 50px;
+#personal-logo,
+#footer__personal-logo {
+  /* filter: invert(1); */
+  height: 100px;
+  width: 100px;
+}
+
+#personal-logo .eb-tag,
+#footer__personal-logo { 
+  fill: rgb(0, 128, 0); 
+}
+
+#personal-logo .eb-letters {
+  fill: #111111; stroke: #111111;
+}
+#footer__personal-logo .eb-letters {
+  fill: #fff; stroke: #111111;
+}
+
+.dark-theme #personal-logo .eb-letters {
+  fill: #ffffff; stroke: #111111;
 }
 
 .nav__link--list {
